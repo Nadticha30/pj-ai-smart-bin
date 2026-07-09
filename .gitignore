@@ -1,0 +1,3 @@
+# Exclude heavy documents (not needed for the website)
+*.docx
+*.pdf
