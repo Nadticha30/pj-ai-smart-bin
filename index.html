@@ -31,7 +31,7 @@
                 <li><a href="#about"><i class="fa-solid fa-circle-info"></i> เกี่ยวกับระบบ</a></li>
                 <li><a href="#role"><i class="fa-solid fa-user-gear"></i> บทบาทของฉัน</a></li>
                 <li><a href="#workflow"><i class="fa-solid fa-bars-progress"></i> ขั้นตอนพัฒนา</a></li>
-                <li><a href="#simulator"><i class="fa-solid fa-laptop-code"></i> แบบจำลอง AI</a></li>
+
                 <li><a href="#tech"><i class="fa-solid fa-microchip"></i> เทคโนโลยี</a></li>
                 <li><a href="#team"><i class="fa-solid fa-users"></i> สมาชิกทีม</a></li>
             </ul>
@@ -66,38 +66,7 @@
                 </div>
             </div>
             
-            <!-- Dynamic Robot / Bin Simulator -->
-            <div class="hero-visual">
-                <div class="bin-simulator-card" id="hero-simulator">
-                    <div class="sim-header">
-                        <span>DETECTION SYSTEM v1.0</span>
-                        <div class="sim-status">
-                            <span class="status-dot"></span>
-                            <span>ONLINE</span>
-                        </div>
-                    </div>
-                    <div class="sim-display" id="hero-sim-screen">
-                        <div class="sim-laser"></div>
-                        <img src="7.jpg" alt="AI Smart Bin Detection Frame" class="sim-image" id="hero-sim-image">
-                        <!-- Default overlays for dirty state -->
-                        <div class="sim-result-overlay" id="hero-sim-overlay">
-                            <div class="sim-box box-cap" style="top: 15%; left: 42%; width: 18%; height: 10%;" data-label="Cap 98%"></div>
-                            <div class="sim-box box-label" style="top: 35%; left: 30%; width: 42%; height: 25%;" data-label="Label 96%"></div>
-                            <div class="sim-box box-water" style="top: 65%; left: 26%; width: 49%; height: 22%;" data-label="Water 93%"></div>
-                        </div>
-                    </div>
-                    <div class="sim-controls">
-                        <p class="sim-controls-title">จำลองการทิ้งขวดพลาสติก</p>
-                        <div class="sim-options">
-                            <button class="sim-opt-btn active" data-status="dirty" id="opt-dirty-bottle">ขวดสกปรก/มีน้ำ</button>
-                            <button class="sim-opt-btn" data-status="clean" id="opt-clean-bottle">ขวดสะอาดผ่านเกณฑ์</button>
-                        </div>
-                        <div class="sim-alert-banner alert-warning" id="hero-sim-alert">
-                            ✗ ปฏิเสธ: ตรวจพบของเหลวตกค้าง / ฝาขวด
-                        </div>
-                    </div>
-                </div>
-            </div>
+
         </section>
 
         <!-- About Section -->
@@ -287,73 +256,7 @@
             </div>
         </section>
 
-        <!-- Live Playground / Simulator Section -->
-        <section id="simulator" class="demo-section">
-            <div class="section-header">
-                <span class="section-subtitle-en">Interactive Playground</span>
-                <h2 class="section-title" id="simulator-title">ห้องปฏิบัติการจำลองการวิเคราะห์ภาพ (YOLOv11)</h2>
-            </div>
-            
-            <div class="demo-card">
-                <!-- Left: Simulator Display panel -->
-                <div class="demo-visual-panel">
-                    <div class="demo-screen">
-                        <div class="demo-scan-line" id="demo-scan-line"></div>
-                        <img src="7.jpg" alt="AI Frame Feed" id="demo-image">
-                        <div class="demo-result-overlay" id="demo-overlay">
-                            <!-- Bounding boxes get injected here via JS -->
-                            <div class="sim-box box-cap" style="top: 15%; left: 42%; width: 18%; height: 10%;" data-label="Cap 98%"></div>
-                            <div class="sim-box box-label" style="top: 35%; left: 30%; width: 42%; height: 25%;" data-label="Label 96%"></div>
-                            <div class="sim-box box-water" style="top: 65%; left: 26%; width: 49%; height: 22%;" data-label="Water 93%"></div>
-                        </div>
-                    </div>
-                    <div class="demo-console">
-                        <span id="log-filename">combined_dataset_test_07.jpg</span>
-                        <span id="log-results">SYSTEM INITIALIZED. READY TO RUN.</span>
-                    </div>
-                </div>
-                
-                <!-- Right: Interactive options list -->
-                <div class="demo-bottle-selector">
-                    <h3 style="color: #fff; margin-bottom: 0.5rem; font-size: 1.3rem;">เลือกเฟรมชุดข้อมูลและจำลองโมเดล</h3>
-                    <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem;">
-                        คลิกเลือกภาพถ่ายการพัฒนาเพื่อจำลองกระบวนการทำงานของโมเดล YOLOv11 และระบบประมวลผลเสียงแจ้งเตือนแบบออฟไลน์
-                    </p>
-                    
-                    <button class="demo-btn active" data-demo="combined-all" id="btn-demo-1">
-                        <div>
-                            <div class="demo-btn-title">YOLOv11 Result (เฟรมรวม 07)</div>
-                            <div class="demo-btn-desc">ตรวจจับส่วนประกอบครบถ้วน (น้ำ ฝา ฉลาก)</div>
-                        </div>
-                        <span class="demo-btn-icon" style="color: var(--accent-red);"><i class="fa-solid fa-circle-exclamation"></i></span>
-                    </button>
-                    
-                    <button class="demo-btn" data-demo="combined-water" id="btn-demo-2">
-                        <div>
-                            <div class="demo-btn-title">YOLOv11 Result (เฟรมรวม 08)</div>
-                            <div class="demo-btn-desc">ตรวจพบของเหลวสะสมก้นขวด</div>
-                        </div>
-                        <span class="demo-btn-icon" style="color: var(--accent-red);"><i class="fa-solid fa-circle-exclamation"></i></span>
-                    </button>
-                    
-                    <button class="demo-btn" data-demo="phase1-raw" id="btn-demo-3">
-                        <div>
-                            <div class="demo-btn-title">Raw Data Input (Phase 1)</div>
-                            <div class="demo-btn-desc">ภาพต้นฉบับสำหรับการตรวจจับและเตรียมเทรน</div>
-                        </div>
-                        <span class="demo-btn-icon" style="color: var(--accent-cyan);"><i class="fa-solid fa-camera"></i></span>
-                    </button>
-                    
-                    <button class="demo-btn" data-demo="phase2-labeling" id="btn-demo-4">
-                        <div>
-                            <div class="demo-btn-title">Roboflow Labeling (Phase 2)</div>
-                            <div class="demo-btn-desc">ภาพการทำ Labeling ของเหลวก่อนประสานข้อมูล</div>
-                        </div>
-                        <span class="demo-btn-icon" style="color: var(--accent-green);"><i class="fa-solid fa-tag"></i></span>
-                    </button>
-                </div>
-            </div>
-        </section>
+
 
         <!-- Tech Stack Section -->
         <section id="tech">
